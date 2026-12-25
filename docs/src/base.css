@@ -1,0 +1,148 @@
+/* Shared by the landing page and the documentation: fonts, Rust palette, reset. */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Rust palette: rust orange #CE422B, Ferris orange #F74C00, GitHub's Rust tan #DEA584, warm neutrals. */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f9f6f4;
+  --bg-3: #f2ece8;
+  --ink: #1f1b18;
+  --text: #3d3632;
+  --muted: #776c65; /* 5.1:1 on white, 4.7:1 on --bg-2 */
+  --line: #ece4de;
+  --line-2: #d9cbc2;
+  --rust: #ce422b;
+  --rust-hover: #b5381f;
+  --rust-dark: #8f2a1a;
+  --rust-light: #f58b6c;
+  --rust-soft: #fbece8;
+  --ferris: #f74c00;
+  --tan: #dea584;
+  --tan-soft: #fbf3ee;
+  --amber: #c27c0e;
+  --amber-soft: #fdf5e4;
+  --code-bg: #1e1a17;
+  --code-line: rgba(255, 255, 255, 0.08);
+  --pad: clamp(16px, 5vw, 72px);
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(31, 27, 24, 0.04), 0 12px 32px -12px rgba(31, 27, 24, 0.12);
+  --sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 72px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  /* No ligatures: == and <= must read as two characters, as they are typed. */
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+
+:not(pre) > code {
+  font-size: 0.88em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--bg-3);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--rust);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--rust);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.skip:focus {
+  top: 16px;
+}
+
+.wrap {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+}
+
+/* Code tokens (src/highlight.ts) */
+.tok-c {
+  color: #8c8079;
+  font-style: italic;
+}
+.tok-s {
+  color: #b5d68a;
+}
+.tok-k {
+  color: #f78c6c;
+}
+.tok-t {
+  color: #dea584;
+}
+.tok-f {
+  color: #ffcb6b;
+}
+.tok-n {
+  color: #c792ea;
+}
+.tok-m {
+  color: #89ddff;
+}

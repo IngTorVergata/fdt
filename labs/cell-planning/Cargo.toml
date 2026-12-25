@@ -1,0 +1,13 @@
+[package]
+name = "fdt-lab-cell-planning"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fdt-propagation = { path = "../../crates/radio/propagation" }
+fdt-cellular = { path = "../../crates/radio/cellular" }
+fdt-queueing = { path = "../../crates/traffic/queueing" }
+fdt-math = { path = "../../crates/core/math" }

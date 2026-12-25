@@ -1,0 +1,12 @@
+[package]
+name = "fdt-lab-queue-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fdt-math = { path = "../../crates/core/math" }
+fdt-queueing = { path = "../../crates/traffic/queueing" }
+fdt-markov = { path = "../../crates/traffic/markov" }

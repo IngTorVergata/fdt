@@ -1,0 +1,45 @@
+# Rust build output (any depth: workspace root, cargo-fuzz subprojects, ...)
+target/
+**/*.rs.bk
+*.pdb
+
+# cargo-fuzz / property testing
+**/fuzz/corpus/
+**/fuzz/artifacts/
+**/fuzz/coverage/
+*.proptest-regressions
+
+# Coverage and profiling
+*.profraw
+*.profdata
+lcov.info
+cobertura.xml
+tarpaulin-report.*
+perf.data*
+flamegraph.svg
+
+
+# Documentation site (docs/)
+node_modules/
+docs/dist/
+
+# Python (scripts/)
+__pycache__/
+*.py[cod]
+
+# Editors / IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Local secrets / environment
+.env
+.env.*

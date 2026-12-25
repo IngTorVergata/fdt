@@ -1,0 +1,34 @@
+# Navigation
+
+- [Introduzione](index.md)
+- [Da dove partire](getting-started/index.md)
+- Il corso
+    - [Come sono fatte le sezioni](corso/index.md)
+    - 1 · Introduzione
+        - [1.1 · Generalità: architetture e protocolli](corso/1-1.md)
+        - [1.2 · Modi di trasferimento](corso/1-2.md)
+        - [1.3 · Accesso multiplo](corso/1-3.md)
+    - 2 · Reti locali
+        - [2.1 · Ethernet di base](corso/2-1.md)
+        - [2.2 · Ethernet commutata](corso/2-2.md)
+        - [2.3 · WLAN: interfaccia radio e DCF](corso/2-3.md)
+        - [2.4 · WLAN: architettura di rete](corso/2-4.md)
+    - 3 · Controllo d'errore
+        - [3.1 · Codici per il controllo d'errore](corso/3-1.md)
+        - [3.2 · ARQ e HDLC](corso/3-2.md)
+    - 4 · Reti cellulari
+        - [4.1 · Propagazione e canale radio](corso/4-1.md)
+        - [4.2 · Riuso delle frequenze e interferenza](corso/4-2.md)
+    - 5 · Segnali e trasmissione
+        - [5.1 · Segnali e sistemi](corso/5-1.md)
+        - [5.2 · Fourier e campionamento](corso/5-2.md)
+        - [5.3 · Elementi di trasmissione](corso/5-3.md)
+    - 6 · Traffico e code
+        - [6.1 · Sistemi a pura perdita ed Erlang B](corso/6-1.md)
+        - [6.2 · Catene di Markov](corso/6-2.md)
+        - [6.3 · Teoria delle code](corso/6-3.md)
+- Riferimenti
+    - [fdt-calc: la calcolatrice](reference/fdt-calc.md)
+    - [Architettura del codice](reference/architecture.md)
+    - [Glossario delle sigle](reference/sigle.md)
+    - [Bibliografia e fonti](reference/references.md)

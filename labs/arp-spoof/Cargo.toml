@@ -1,0 +1,11 @@
+[package]
+name = "fdt-lab-arp-spoof"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fdt-arp = { path = "../../crates/networks/arp" }
+fdt-ethernet = { path = "../../crates/lan/ethernet" }

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>fdt — Fondamenti di Telecomunicazioni in Rust</title>
+    <meta name="description" content="Fondamenti di Telecomunicazioni (Tor Vergata) sezione per sezione in Rust: teoria con formule e diagrammi, codice testato e laboratori." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://ingtorvergata.github.io/fdt/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fdt" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="fdt — Fondamenti di Telecomunicazioni in Rust" />
+    <meta property="og:description" content="Il programma del corso di Tor Vergata sezione per sezione: teoria con formule e diagrammi, codice Rust testato, laboratori ed esercizi svolti." />
+    <meta property="og:url" content="https://ingtorvergata.github.io/fdt/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"fdt","alternateName":"Fondamenti di Telecomunicazioni in Rust","url":"https://ingtorvergata.github.io/fdt/","inLanguage":"it","description":"Fondamenti di Telecomunicazioni (Università di Roma Tor Vergata) sezione per sezione: teoria con formule, diagrammi ed esercizi svolti, e codice Rust testato che calcola e simula ogni risultato.","about":["Fondamenti di Telecomunicazioni","reti di telecomunicazioni","teoria delle code","Rust"],"license":"https://opensource.org/licenses/MIT"}</script>
+    <link rel="stylesheet" href="./src/landing.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16 C 7 4, 10 4, 13 16 S 19 28, 22 16 S 26 7, 28 12" /></svg><span>fdt</span></a>
+        <nav class="top"><a href="./docs/">Documentazione</a><a href="./docs/corso/">Il corso</a><a href="https://github.com/IngTorVergata/fdt">GitHub</a></nav>
+      </header>
+
+      <section class="hero">
+        <h1>Fondamenti di Telecomunicazioni,<br /><em>una formula alla volta</em>, in Rust.</h1>
+        <p>
+          Il programma del corso di Tor Vergata, sezione per sezione: la teoria con formule e diagrammi, il codice
+          Rust che la calcola e la simula, i test che la verificano e un laboratorio da eseguire. ALOHA, Ethernet,
+          802.11, codici, ARQ, propagazione, riuso cellulare, Fourier, modulazioni, Erlang e code.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="./docs/corso/">Comincia dal corso</a>
+          <a class="btn" href="./docs/getting-started/">Installa ed esegui</a>
+        </div>
+        <pre class="cmd"><span>$</span> cargo run -q -p fdt-calc -- circuits 10 0.02
+N = 17
+<span>$</span> cargo run -q -p fdt-calc -- cluster 18 4
+N = 7 / 4 / 3
+<span>$</span> cargo run -p fdt-lab-dcf        <span># Bianchi's 802.11 model against a simulation</span></pre>
+        <p class="cmd-note">Per ricontrollare gli esercizi c'è <a href="./docs/reference/fdt-calc/">la calcolatrice <code>fdt-calc</code></a>.</p>
+      </section>
+
+      <h2>Le sei parti del programma</h2>
+      <p>Ogni voce è una pagina con teoria, codice incluso dal repository ed esercizi svolti.</p>
+      <section class="parts">
+        <article class="part">
+          <span class="n">Parte 1</span>
+          <h3>Introduzione</h3>
+          <ul>
+            <li><a href="./docs/corso/1-1/">1.1 · Generalità: architetture e protocolli</a></li>
+            <li><a href="./docs/corso/1-2/">1.2 · Modi di trasferimento</a></li>
+            <li><a href="./docs/corso/1-3/">1.3 · Accesso multiplo</a></li>
+          </ul>
+          <code>fdt-arp · fdt-switching · fdt-mac</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 2</span>
+          <h3>Reti locali</h3>
+          <ul>
+            <li><a href="./docs/corso/2-1/">2.1 · Ethernet di base</a></li>
+            <li><a href="./docs/corso/2-2/">2.2 · Ethernet commutata</a></li>
+            <li><a href="./docs/corso/2-3/">2.3 · WLAN: interfaccia radio</a></li>
+            <li><a href="./docs/corso/2-4/">2.4 · WLAN: architettura di rete</a></li>
+          </ul>
+          <code>fdt-ethernet · fdt-wlan</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 3</span>
+          <h3>Controllo d'errore</h3>
+          <ul>
+            <li><a href="./docs/corso/3-1/">3.1 · Codici per il controllo d'errore</a></li>
+            <li><a href="./docs/corso/3-2/">3.2 · ARQ e HDLC</a></li>
+          </ul>
+          <code>fdt-coding · fdt-arq</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 4</span>
+          <h3>Reti cellulari</h3>
+          <ul>
+            <li><a href="./docs/corso/4-1/">4.1 · Propagazione e canale radio</a></li>
+            <li><a href="./docs/corso/4-2/">4.2 · Riuso e interferenza</a></li>
+          </ul>
+          <code>fdt-propagation · fdt-cellular</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 5</span>
+          <h3>Segnali e trasmissione</h3>
+          <ul>
+            <li><a href="./docs/corso/5-1/">5.1 · Segnali e sistemi</a></li>
+            <li><a href="./docs/corso/5-2/">5.2 · Fourier e campionamento</a></li>
+            <li><a href="./docs/corso/5-3/">5.3 · Elementi di trasmissione</a></li>
+          </ul>
+          <code>fdt-signals · fdt-modulation</code>
+        </article>
+        <article class="part">
+          <span class="n">Parte 6</span>
+          <h3>Traffico e code</h3>
+          <ul>
+            <li><a href="./docs/corso/6-1/">6.1 · Sistemi a pura perdita</a></li>
+            <li><a href="./docs/corso/6-2/">6.2 · Catene di Markov</a></li>
+            <li><a href="./docs/corso/6-3/">6.3 · Teoria delle code</a></li>
+          </ul>
+          <code>fdt-queueing · fdt-markov</code>
+        </article>
+      </section>
+
+      <footer>
+        Progetto di studio indipendente, non affiliato all'università né al docente. Le note sono originali; il
+        programma ufficiale è su <a href="https://didattica.uniroma2.it/it/programma/index/insegnamento/219994-Fondamenti-Di-Telecomunicazioni">didattica.uniroma2.it</a>.
+        Codice con licenza MIT OR Apache-2.0.
+      </footer>
+    </div>
+  </body>
+</html>
