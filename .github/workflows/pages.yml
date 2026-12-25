@@ -26,7 +26,7 @@ jobs:
         run: npm ci
         working-directory: docs
       - name: Check formulas
-        run: node ../scripts/check_math.mjs
+        run: node check-math.ts
         working-directory: docs
       - name: Build (type check + static site in docs/dist)
         run: npm run build

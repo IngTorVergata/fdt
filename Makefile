@@ -21,7 +21,7 @@ structure:
 
 # Needs docs/node_modules (make site once).
 math:
-	node scripts/check_math.mjs
+	cd docs && node check-math.ts
 
 # The documentation website (docs/): live at http://localhost:5173, or built into docs/dist/.
 docs:

@@ -1,8 +1,8 @@
 # docs: il sito di fdt
 
-Un sito statico, TypeScript e Vite, senza framework. Ogni pagina Markdown di [`content/`](content/) diventa in fase
-di build un file HTML completo, con formule, diagrammi e codice già pronti: si legge anche senza JavaScript, e così la
-leggono i motori di ricerca e gli assistenti AI.
+Un sito statico, tutto in TypeScript (anche gli script di build), con Vite e senza framework. Ogni pagina Markdown di
+[`content/`](content/) diventa in fase di build un file HTML completo, con formule, diagrammi e codice già pronti: si
+legge anche senza JavaScript, e così la leggono i motori di ricerca e gli assistenti AI.
 
 - `index.html` (`src/landing.css`): la presentazione con le sei parti del corso.
 - `src/render.ts`: dal Markdown all'HTML (riquadri, schede, formule KaTeX, codice evidenziato, inclusioni `--8<--`).
@@ -20,7 +20,8 @@ Gli indirizzi seguono i file: `content/corso/1-1.md` è `docs/corso/1-1/`, `cont
 ```sh
 npm install
 npm run dev       # sito di sviluppo, http://localhost:5173
-npm run build     # sito statico in dist/ (pagine, sitemap, llms.txt)
+npm run build     # controllo dei tipi (tsc), poi sito statico in dist/ (pagine, sitemap, llms.txt)
+node check-math.ts   # controlla tutte le formule con KaTeX in modo stretto
 rm -rf node_modules/.cache/fdt-diagrams   # ridisegna tutti i diagrammi da capo (di solito non serve)
 ```
 
