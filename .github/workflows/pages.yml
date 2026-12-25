@@ -1,4 +1,5 @@
-name: Documentation
+# CD: builds the site (docs/) and publishes it on GitHub Pages; pull requests only check that it builds.
+name: GitHub Pages
 on:
   push:
     branches: [main]

@@ -15,8 +15,6 @@ su `main` (sorgenti in [`docs/`](docs/)).
 
 **Repository:** <https://github.com/IngTorVergata/fdt>
 
-- [`TODO.md`](TODO.md): checklist delle 17 sezioni del programma.
-- [`ROADMAP.md`](ROADMAP.md): milestone e criteri di completamento.
 - [`docs/content/corso/index.md`](docs/content/corso/index.md): matrice sezioni ↔ crate ↔ laboratori.
 - [`docs/content/reference/architecture.md`](docs/content/reference/architecture.md): architettura.
 - [`docs/content/reference/fdt-calc.md`](docs/content/reference/fdt-calc.md): la calcolatrice per gli esercizi.

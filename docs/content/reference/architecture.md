@@ -83,5 +83,5 @@ Le sigle della tabella sono sciolte nelle sezioni indicate e raccolte nel [gloss
 make check   # cargo fmt, clippy -D warnings, cargo test, scripts/check_structure.py
 ```
 
-L'integrazione continua di GitHub (`.github/workflows/rust.yml`) esegue gli stessi controlli su Linux e macOS a ogni
+L'integrazione continua di GitHub (`.github/workflows/rust.yml`) esegue gli stessi controlli su Linux a ogni
 modifica; `pages.yml` pubblica il sito su GitHub Pages.

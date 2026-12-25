@@ -9,10 +9,8 @@ SECTIONS = ['1-1', '1-2', '1-3', '2-1', '2-2', '2-3', '2-4', '3-1', '3-2', '4-1'
 pages = sorted(p.stem for p in (root / 'docs/content/corso').glob('[0-9]-[0-9].md'))
 assert pages == sorted(SECTIONS), f'section pages: expected {SECTIONS}, found {pages}'
 summary = (root / 'docs/content/SUMMARY.md').read_text()
-todo = (root / 'TODO.md').read_text()
 for s in SECTIONS:
     assert f'corso/{s}.md' in summary, f'{s} missing from SUMMARY.md'
-    assert re.search(rf'^#### {s.replace("-", ".")} ', todo, re.M), f'{s} missing from TODO.md'
 crates = list((root / 'crates').glob('*/*/Cargo.toml'))
 for p in crates:
     assert (p.parent / 'src/lib.rs').exists(), p

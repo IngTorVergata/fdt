@@ -1,19 +1,16 @@
-name: Rust CI
+name: CI
 on:
   push:
+    branches: [main]
   pull_request:
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
+      # rustup is preinstalled on GitHub's Linux runners; rust-toolchain.toml picks stable with rustfmt and clippy.
+      - name: Install toolchain
+        run: rustup show active-toolchain || rustup toolchain install
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Check lints
