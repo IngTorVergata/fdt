@@ -38,7 +38,8 @@ capire.class: accent
 - **Devi preparare l'esame?** La [calcolatrice `fdt-calc`](reference/fdt-calc.md) risolve dal terminale gli esercizi
   tipici: blocco di Erlang, cluster cellulari, margini contro il fading, efficienza delle ritrasmissioni, probabilità
   di errore sul bit.
-- **Cerchi la teoria?** Comincia dalla [sezione 1.1](corso/1-1.md) o sfoglia l'[indice del corso](corso/index.md).
+- **Cerchi la teoria?** Comincia da [Prima di cominciare](corso/prima-di-cominciare.md), poi la
+  [sezione 1.1](corso/1-1.md), o sfoglia l'[indice del corso](corso/index.md).
 - **Vuoi eseguire qualcosa?** [Installa Rust](getting-started/index.md) e lancia `make labs`.
 - **Ti interessa il codice?** Leggi com'è organizzata l'[architettura](reference/architecture.md).
 

@@ -11,6 +11,9 @@ assert pages == sorted(SECTIONS), f'section pages: expected {SECTIONS}, found {p
 summary = (root / 'docs/content/SUMMARY.md').read_text()
 for s in SECTIONS:
     assert f'corso/{s}.md' in summary, f'{s} missing from SUMMARY.md'
+    page = (root / f'docs/content/corso/{s}.md').read_text()
+    assert page.count('!!! note "Che cosa serve sapere"') == 1, f'{s}: no prerequisites box'
+    assert '\n## In breve\n' in page.split('\n## Esercizi\n')[0], f'{s}: no recap before the exercises'
 crates = list((root / 'crates').glob('*/*/Cargo.toml'))
 for p in crates:
     assert (p.parent / 'src/lib.rs').exists(), p

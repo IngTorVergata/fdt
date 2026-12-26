@@ -13,7 +13,7 @@ legge anche senza JavaScript, e così la leggono i motori di ricerca e gli assis
 - `prerender.ts`: dopo `vite build` scrive le pagine in `dist/docs/<percorso>/index.html` e la pagina `404.html`.
   In sviluppo le stesse pagine le serve il plugin `pages()` di `vite.config.ts`.
 - `src/docs.ts` (`src/docs.css`): il poco JavaScript delle pagine: menu su telefono, ricerca, schede, pulsanti
-  "Copia", evidenziazione dell'indice della pagina.
+  "Copia", domande, evidenziazione dell'indice della pagina.
 
 Gli indirizzi seguono i file: `content/corso/1-1.md` è `docs/corso/1-1/`, `content/corso/index.md` è `docs/corso/`.
 
@@ -21,7 +21,8 @@ Gli indirizzi seguono i file: `content/corso/1-1.md` è `docs/corso/1-1/`, `cont
 npm install
 npm run dev       # sito di sviluppo, http://localhost:5173
 npm run build     # controllo dei tipi (tsc), poi sito statico in dist/ (pagine, sitemap, llms.txt)
-node check-math.ts   # controlla tutte le formule con KaTeX in modo stretto
+node check-math.ts   # dopo la build: formule in modo stretto e Markdown rimasto come testo
+node check-models.ts # i modelli dei riquadri «Prova tu» contro fdt-calc (o `make models`)
 rm -rf node_modules/.cache/fdt-diagrams   # ridisegna tutti i diagrammi da capo (di solito non serve)
 ```
 
@@ -40,6 +41,12 @@ quindi funziona sotto `/fdt/` senza configurazione.
   corpo rientrato di 4 spazi **e il marcatore a inizio riga** (dentro un altro riquadro va bene, dentro una voce di
   elenco no); schede `=== "macOS"`; blocchi ` ```packet ` per i formati dei frame (`0-15 Campo`, `*` finale per
   evidenziare, prima riga `bits 16` per righe da 16 bit).
+- Domande: un blocco ` ```ask ` con `? domanda`, le risposte una per riga (`- sbagliata`, `+ giusta`) e poi la
+  spiegazione, nascosta finché non si risponde.
+- Riquadri «Prova tu»: un blocco ` ```explore nome ` con un titolo e una frase; i comandi sono in `src/explore.ts`, i
+  modelli in `src/models.ts`.
+- Ogni sezione inizia con il riquadro «Che cosa serve sapere» e si chiude, prima degli esercizi, con «In breve». Le
+  parti da rimandare iniziano con «Approfondimento».
 - Gli esercizi sono riquadri `!!! question "Esercizio N · Titolo"` con dentro la soluzione `??? success "Soluzione"`,
   svolta per passi numerati.
 - Blocchi ` ```d2 ` ([D2](https://d2lang.com)), con le classi `X.class: accent | soft | muted | blank | group`. Tre

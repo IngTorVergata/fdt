@@ -4,6 +4,7 @@
 - [Da dove partire](getting-started/index.md)
 - Il corso
     - [Come sono fatte le sezioni](corso/index.md)
+    - [Prima di cominciare](corso/prima-di-cominciare.md)
     - 1 · Introduzione
         - [1.1 · Generalità: architetture e protocolli](corso/1-1.md)
         - [1.2 · Modi di trasferimento](corso/1-2.md)

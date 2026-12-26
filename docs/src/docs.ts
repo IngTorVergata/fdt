@@ -1,5 +1,5 @@
 // Behaviour of the documentation pages. The pages arrive complete from the build (src/site.ts): this only adds the
-// mobile menu, search, content tabs, copy buttons, the table of contents highlight and the hints on boxes that scroll.
+// mobile menu, search, content tabs, questions, copy buttons, the table of contents highlight and the hints on boxes that scroll.
 import 'katex/dist/katex.min.css';
 import { esc } from './highlight';
 
@@ -33,11 +33,71 @@ document.addEventListener('click', (e) => {
   }
   const copy = t.closest<HTMLButtonElement>('.copy');
   if (copy) {
-    void navigator.clipboard.writeText(copy.parentElement!.querySelector('code')!.textContent ?? '');
-    copy.textContent = 'Copiato';
-    setTimeout(() => (copy.textContent = 'Copia'), 1400);
+    void toClipboard(copyable(copy.parentElement!)).then((done) => {
+      copy.textContent = done ? 'Copiato' : 'Non riuscito';
+      setTimeout(() => (copy.textContent = 'Copia'), 1400);
+    });
   }
 });
+/**
+ * What the copy button takes: the code; of a terminal session (`$ command` lines) only the commands. Comments after a command
+ * are left out, because the default shell of macOS would pass them to the program as arguments.
+ */
+function copyable(box: HTMLElement) {
+  const code = $('code', box), all = code.textContent!;
+  const session = all.split('\n').filter((l) => l.startsWith('$ ')).map((l) => l.slice(2));
+  const commands = session.length ? session : code.className === 'lang-sh' ? all.split('\n') : [];
+  return commands.length ? commands.map((l) => l.replace(/(^|\s+)# .*$/, '')).join('\n').trim() : all;
+}
+/** The clipboard API needs https or localhost and may be refused: then the old way, through a selected text field. */
+async function toClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const focused = document.activeElement as HTMLElement | null;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(field);
+    field.select();
+    const done = document.execCommand('copy');
+    field.remove();
+    focused?.focus({ preventScroll: true });
+    return done;
+  }
+}
+
+/* ---------- Questions: the explanation after them stays hidden until the reader has answered ---------- */
+/** Turns the options into buttons; `picked` runs with the chosen one. */
+function askable(ask: HTMLElement, picked: (option: HTMLElement) => void) {
+  for (const li of $$('li', ask)) {
+    li.innerHTML = `<button type="button">${li.innerHTML}</button>`;
+    li.firstElementChild!.addEventListener('click', (e) => picked(e.currentTarget as HTMLElement));
+  }
+}
+/** Marks the right answer and the chosen one, if any, and says how it went. */
+function settle(ask: HTMLElement, picked?: HTMLElement) {
+  ask.classList.add('answered');
+  for (const option of $$<HTMLButtonElement>('button', ask)) {
+    option.disabled = true;
+    if (option.parentElement!.hasAttribute('data-right')) option.dataset.mark = 'giusta';
+    else if (option === picked) option.dataset.mark = 'la tua risposta';
+  }
+  const verdict = document.createElement('p');
+  verdict.className = 'demo-verdict';
+  verdict.tabIndex = -1;
+  verdict.textContent = !picked ? 'Ecco la risposta.' : picked.parentElement!.hasAttribute('data-right') ? 'Esatto.' : 'Non è così: ecco perché.';
+  ask.append(verdict);
+  if (picked) verdict.focus({ preventScroll: true }); // the button that had the focus is now disabled
+}
+for (const box of $$('.ask', body)) {
+  const ask = $('.demo-ask', box);
+  askable(ask, (option) => (settle(ask, option), markScrollers()));
+  box.classList.add('live');
+}
+
+if ($$('.explore', body).length) void import('./explore');
 
 /* ---------- Boxes wider than the column scroll sideways; docs.css fades the side that hides content ---------- */
 function markScroll(el: HTMLElement) {

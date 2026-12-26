@@ -1,4 +1,4 @@
-.PHONY: check test fmt lint labs structure math docs site
+.PHONY: check test fmt lint labs structure math models docs site
 
 check: fmt lint test structure
 
@@ -19,9 +19,14 @@ labs:
 structure:
 	python3 scripts/check_structure.py
 
-# Needs docs/node_modules (make site once).
+# Formulas, and Markdown left as plain text in the built pages: after make site.
 math:
 	cd docs && node check-math.ts
+
+# The boxes where the reader changes the values must give the same answers as the Rust models.
+models:
+	cargo build -q -p fdt-calc
+	cd docs && node check-models.ts
 
 # The documentation website (docs/): live at http://localhost:5173, or built into docs/dist/.
 docs:

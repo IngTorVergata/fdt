@@ -32,12 +32,17 @@ Control*, un protocollo di collegamento). Tutte le altre sono spiegate nella pag
 
 ## Struttura di una pagina
 
-1. **Il problema**: perché l'idea serve.
-2. **La teoria**: definizioni e formule, ricavate quando la dimostrazione è breve.
+1. **Che cosa serve sapere**: le sezioni da leggere prima e che cosa saprai fare alla fine. Le basi (decibel,
+   probabilità, sinusoidi, numeri complessi) sono in [Prima di cominciare](prima-di-cominciare.md).
+2. **La teoria**: il problema, un esempio con i numeri, poi definizioni e formule, ricavate quando la dimostrazione è
+   breve. Le parti segnate *Approfondimento* si possono saltare alla prima lettura.
 3. **Nel codice**: il frammento Rust che la implementa, preso dal repository.
 4. **Diagrammi**: aspetti fisici (topologie, celle, propagazione) e trasmissivi (sequenze di messaggi, andamenti nel
    tempo, catene di stati), disegnati con D2.
-5. **Esercizi**: ogni esercizio è un riquadro con il testo; la soluzione, svolta per passi numerati, si apre con un
+5. **Prova tu**: nelle sezioni [1.3](1-3.md), [5.1](5-1.md), [5.2](5-2.md) e [6.3](6-3.md) alcuni riquadri fanno
+   cambiare i valori e mostrano subito l'effetto.
+6. **In breve**: le idee da ricordare. Se una non è chiara, conviene tornare indietro prima degli esercizi.
+7. **Esercizi**: ogni esercizio è un riquadro con il testo; la soluzione, svolta per passi numerati, si apre con un
    clic. I numeri si ricontrollano con [`fdt-calc`](../reference/fdt-calc.md) o con il laboratorio.
 
 !!! note "Convenzioni"

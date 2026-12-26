@@ -154,6 +154,31 @@ function preprocess(src: string): string {
     .replace(/^[ \t]*\$\$[ \t]*\n([\s\S]*?)\n[ \t]*\$\$[ \t]*$/gm, (_, tex) => `<div class="math">${katex.renderToString(tex, { displayMode: true, throwOnError: false })}</div>\n`);
 }
 
+/* ---------- Questions and boxes where the reader changes the values ---------- */
+/** The question among some lines (`? question`, `- option`, `+ right option`) as HTML, and the lines left. */
+function question(all: string[]): [string, string[]] {
+  const asked = all.find((l) => l.startsWith('? '));
+  if (!asked) return ['', all];
+  const options = all.filter((l) => /^[-+] /.test(l));
+  if (options.filter((o) => o.startsWith('+')).length !== 1) throw new Error(`${ctx.file}: "${asked}" needs one right option`);
+  const list = options.map((o) => `<li${o[0] === '+' ? ' data-right' : ''}>${md.parseInline(o.slice(2))}</li>`);
+  return [`<div class="demo-ask"><p>${md.parseInline(asked.slice(2))}</p><ul>${list.join('')}</ul></div>`, all.filter((l) => l !== asked && !options.includes(l))];
+}
+/** An ```ask block: a question on its own, answered before reading the explanation in its other lines. */
+function askBox(body: string) {
+  const [ask, rest] = question(body.split('\n'));
+  return `<section class="ask" aria-label="Domanda">${ask}<div class="demo-answer">${md.parse(rest.join('\n'))}</div></section>\n`;
+}
+
+/** A ```explore block: a box where the reader changes the values (src/explore.ts). The first line is the title, the rest what to try. */
+function explore(body: string, kind: string) {
+  const [title, ...text] = body.split('\n');
+  return (
+    `<section class="explore" data-explore="${esc(kind)}" aria-label="Prova tu"><p class="explore-title">${md.parseInline(title)}</p>${md.parse(text.join('\n'))}` +
+    '<noscript><p>Per cambiare i valori serve JavaScript.</p></noscript></section>\n'
+  );
+}
+
 /* ---------- The page being rendered: its links, heading ids and table of contents depend on it ---------- */
 let ctx = { file: '', base: '', seen: new Map<string, number>(), toc: [] as string[] };
 /** Content images (`img/x.svg` next to a page) the pages use, to copy next to the generated HTML. */
@@ -168,7 +193,7 @@ md.use({
       level: 'inline',
       start: (src: string) => src.indexOf('$'),
       tokenizer(src: string) {
-        const m = /^\$(?!\s)((?:\\\$|[^$\n])+?)(?<![\s\\])\$(?!\d)/.exec(src); // `\$` is a literal dollar inside
+        const m = /^\$(?!\s)((?:\\\$|[^$\n]|\n(?!\s*\n))+?)(?<![\s\\])\$(?!\d)/.exec(src); // `\$` is a literal dollar; a formula may go on to the next line
         if (m) return { type: 'math', raw: m[0], text: m[1] };
       },
       renderer: (t) => katex.renderToString((t as Tokens.Generic).text, { throwOnError: false }),
@@ -176,6 +201,8 @@ md.use({
   ],
   renderer: {
     code({ text, lang }) {
+      if (lang === 'ask') return askBox(text);
+      if (/^explore\b/.test(lang ?? '')) return explore(text, lang!.slice(7).trim());
       const label = lang && lang !== 'text' ? `<span>${esc(lang)}</span>` : '<span></span>';
       return `<div class="code">${label}<button class="copy" type="button">Copia</button><pre><code class="lang-${esc(lang || 'text')}">${highlight(text, lang ?? '')}</code></pre></div>`;
     },
@@ -265,7 +292,7 @@ const plain = (src: string) =>
 export function searchIndex() {
   const index: { u: string; t: string; h: string; x: string }[] = [];
   for (const { file } of order) {
-    const src = sourcePages.get(file)!.replace(/```(?:d2|packet)[\s\S]*?```/g, ' ');
+    const src = sourcePages.get(file)!.replace(/```(?:d2|packet)[\s\S]*?```/g, ' ').replace(/^```(?:explore|ask).*$/gm, ' ');
     const title = src.match(/^#\s+(.+)$/m)?.[1].replace(/`/g, '') ?? routeOf(file);
     for (const part of src.split(/^(?=#{2,3}\s)/m)) {
       const h = part.match(/^#{2,3}\s+(.+)$/m);

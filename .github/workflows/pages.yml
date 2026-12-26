@@ -25,11 +25,13 @@ jobs:
       - name: Install
         run: npm ci
         working-directory: docs
-      - name: Check formulas
-        run: node check-math.ts
-        working-directory: docs
+      - name: Compare the interactive models with the Rust ones
+        run: make models
       - name: Build (type check + static site in docs/dist)
         run: npm run build
+        working-directory: docs
+      - name: Check formulas and leftover Markdown
+        run: node check-math.ts
         working-directory: docs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
